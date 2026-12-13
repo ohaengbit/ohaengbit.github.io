@@ -195,7 +195,7 @@
   }
   function chip(role, k) {
     return '<div class="chip"><div class="swatch" style="background:' + EL[k].color + '"></div><div class="meta"><span class="role">' + role + '</span>' +
-      '<b>' + EL[k].colorName + '</b>' + elName(k) + ' · ' + EL[k].color.toUpperCase() + '</div></div>';
+      '<b>' + EL[k].colorName + '</b>' + elName(k) + '</div></div>';
   }
 
   function renderBasis(res) {
@@ -231,6 +231,5 @@
       var qr = window.qrcode(0, 'M'); qr.addData(url); qr.make();
       $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: '오행빛 사이트 주소 QR 코드' });
     } catch (e) { $('qr').textContent = 'QR 코드를 만들지 못했어요.'; }
-    $('qr-url').textContent = url;
   })();
 })();
