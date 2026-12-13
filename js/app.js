@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var S = window.Saju;
-  var CANONICAL_URL = 'https://aporia1100-afk.github.io/ohaengbit/';
+  var CANONICAL_URL = 'https://ohaengbit.github.io/';
   var $ = function (id) { return document.getElementById(id); };
   var EL = S.ELEMENTS, ORDER = S.ELEMENT_ORDER;
 
