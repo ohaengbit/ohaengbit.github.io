@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c7c7e5">
+  <meta name="description" content="태어난 날짜와 시간으로 만세력 사주 네 기둥과 오행 분포를 살펴보고, 부족한 오행을 채우는 상생 컬러 조합을 추천해 드려요.">
+  <meta name="referrer" content="no-referrer">
+  <title>오행빛 · 부족한 오행을 채우는 컬러</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <span class="logo" aria-label="오행빛">
+      <span class="logo-dots" aria-hidden="true"><i class="d-wood"></i><i class="d-fire"></i><i class="d-earth"></i><i class="d-metal"></i><i class="d-water"></i></span>
+      오행빛
+    </span>
+  </header>
+
+  <main id="main">
+    <!-- ========== 입력 화면 ========== -->
+    <section id="view-input" class="view" aria-labelledby="hero-title">
+      <div class="hero">
+        <h1 id="hero-title" tabindex="-1">부족한 오행은 색으로 채우고, <br class="br-wide">일상에는 행운을 더하세요</h1>
+        <p class="lead">태어난 날짜와 시간으로 나의 오행을 살펴보고, 부족한 오행의 색과 그 기운을 북돋는 상생 컬러 조합을 만나보세요.</p>
+      </div>
+
+      <form id="birth-form" class="card form-card" novalidate autocomplete="off">
+        <h2 class="form-title">생년월일시 입력</h2>
+        <p class="range-note" id="range-note">지원 범위: <strong id="range-text">양력 1950년 1월 1일 ~ 2049년 12월 31일</strong><br>한국 출생 기준 · 한국천문연구원 24절기 자료로 확인한 기간이에요.</p>
+
+        <fieldset class="field">
+          <legend>달력 종류</legend>
+          <div class="segmented" role="radiogroup">
+            <label><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+            <label><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" id="leap-field" hidden>
+          <legend>평달 · 윤달</legend>
+          <div class="segmented" role="radiogroup" aria-describedby="err-leap">
+            <label><input type="radio" name="leap" value="0" checked><span>평달</span></label>
+            <label><input type="radio" name="leap" value="1"><span>윤달</span></label>
+          </div>
+          <p class="error" id="err-leap" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>출생 연 · 월 · 일</legend>
+          <div class="grid-3">
+            <div class="input-wrap">
+              <label for="in-year">연</label>
+              <input id="in-year" name="year" type="number" inputmode="numeric" min="1949" max="2049" placeholder="예: 1990" aria-describedby="err-year" required>
+              <p class="error" id="err-year" role="alert"></p>
+            </div>
+            <div class="input-wrap">
+              <label for="in-month">월</label>
+              <select id="in-month" name="month" aria-describedby="err-month" required></select>
+              <p class="error" id="err-month" role="alert"></p>
+            </div>
+            <div class="input-wrap">
+              <label for="in-day">일</label>
+              <select id="in-day" name="day" aria-describedby="err-day" required></select>
+              <p class="error" id="err-day" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>출생 시 · 분</legend>
+          <div class="grid-2">
+            <div class="input-wrap">
+              <label for="in-hour">시 (24시간)</label>
+              <select id="in-hour" name="hour" aria-describedby="err-hour" required></select>
+              <p class="error" id="err-hour" role="alert"></p>
+            </div>
+            <div class="input-wrap">
+              <label for="in-minute">분</label>
+              <select id="in-minute" name="minute" aria-describedby="err-minute" required></select>
+              <p class="error" id="err-minute" role="alert"></p>
+            </div>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="in-unknown" name="unknown">
+            <span>태어난 시간을 몰라요</span>
+          </label>
+          <p class="hint">출생증명서 등에 적힌 당시 한국 시계 시각을 그대로 입력하세요. 서머타임·표준시 변경은 자동으로 반영돼요.</p>
+        </fieldset>
+
+        <button type="submit" class="btn-primary">내 오행 컬러 찾기</button>
+        <p class="privacy">입력한 정보는 이 기기 화면에서만 계산되며 저장하거나 전송하지 않아요. 이름·성별·연락처는 받지 않아요.</p>
+      </form>
+
+      <aside class="card qr-card" aria-labelledby="qr-title">
+        <h2 id="qr-title">휴대폰으로 열기</h2>
+        <p>QR 코드를 찍으면 이 페이지가 열려요. 정보는 저장되지 않고 결과 수치만 화면에 보여드려요.</p>
+        <div id="qr" class="qr" role="img" aria-label="오행빛 사이트 주소 QR 코드"></div>
+        <p class="qr-url" id="qr-url"></p>
+      </aside>
+    </section>
+
+    <!-- ========== 결과 화면 ========== -->
+    <section id="view-result" class="view" hidden aria-labelledby="result-title">
+      <div class="result-head">
+        <h1 id="result-title" tabindex="-1">나의 만세력과 오행 컬러</h1>
+        <p class="result-summary" id="result-summary"></p>
+        <button type="button" class="btn-secondary" id="btn-edit">입력 수정</button>
+      </div>
+      <div id="scenario-note"></div>
+      <div id="scenarios"></div>
+
+      <details class="card basis" id="basis">
+        <summary>계산 기준</summary>
+        <div id="basis-body"></div>
+      </details>
+
+      <button type="button" class="btn-secondary wide" id="btn-edit-bottom">입력 수정</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>오행빛은 오행 상생에서 영감을 얻은 컬러 제안 서비스이며, 운세·용신 판단을 제공하지 않아요.</p>
+    <p>달력 데이터: 한국천문연구원 24기 입기 시각, korean-lunar-calendar(MIT) · <a href="https://github.com/aporia1100-afk/ohaengbit">소스 보기</a></p>
+  </footer>
+
+  <script src="js/calendar-data.js"></script>
+  <script src="js/saju.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
